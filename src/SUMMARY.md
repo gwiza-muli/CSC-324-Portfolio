@@ -29,3 +29,4 @@
 # Advanced Competencies
 
 - [User Interface Design](advanced/ui-design.md)
+- [Security](advanced/security.md)
