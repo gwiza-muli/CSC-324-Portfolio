@@ -6,3 +6,6 @@ language = "en"
 [output.html]
 site-url = "/CSC-324-Portfolio/"
 git-repository-url = "https://github.com/gwiza-muli/CSC-324-Portfolio"
+default-theme = "light"
+preferred-dark-theme = "light"
+additional-css = ["theme/early-web.css"]

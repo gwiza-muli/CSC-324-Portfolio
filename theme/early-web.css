@@ -1,0 +1,212 @@
+/* A plain, early-web look for the whole portfolio: Times New Roman, black text
+   on white, blue underlined links, gray buttons, and tables drawn with the old
+   raised/sunken borders. Loaded after mdBook's own CSS (see book.toml). */
+
+/* One look for every theme, so the theme picker has nothing to change. */
+:root, :root.light, :root.rust, :root.coal, :root.navy, :root.ayu, html:not(.js) {
+    --bg: #ffffff;
+    --fg: #000000;
+
+    --sidebar-bg: #ffffff;
+    --sidebar-fg: #000000;
+    --sidebar-non-existant: #808080;
+    --sidebar-active: #000000;
+    --sidebar-spacer: #808080;
+    --sidebar-header-border-color: #808080;
+
+    --scrollbar: #808080;
+    --icons: #000000;
+    --icons-hover: #0000ee;
+    --links: #0000ee;
+    --inline-code-color: #000000;
+
+    --theme-popup-bg: #ffffff;
+    --theme-popup-border: #000000;
+    --theme-hover: #c0c0c0;
+
+    --quote-bg: #ffffff;
+    --quote-border: #808080;
+
+    --table-border-color: #808080;
+    --table-header-bg: #c0c0c0;
+    --table-alternate-bg: #ffffff;
+
+    --searchbar-border-color: #808080;
+    --searchbar-bg: #ffffff;
+    --searchbar-fg: #000000;
+    --searchbar-shadow-color: transparent;
+    --searchresults-header-fg: #000000;
+    --searchresults-border-color: #808080;
+    --searchresults-li-bg: #ffffff;
+    --search-mark-bg: #ffff00;
+
+    --color-scheme: light;
+    --mono-font: "Courier New", Courier, monospace;
+    --code-font-size: 1em;
+}
+
+/* Text */
+html, body, .sidebar, .menu-title, input, button {
+    font-family: "Times New Roman", Times, serif;
+}
+body {
+    font-size: 1.7rem;
+}
+.content main {
+    line-height: 1.35;
+}
+.content h1, .content h2, .content h3, .menu-title {
+    font-family: "Times New Roman", Times, serif;
+    font-weight: normal;
+}
+.content h1 { font-size: 2.2em; }
+.content h2 { font-size: 1.6em; margin-block-start: 1.6em; }
+.content h3 { font-size: 1.25em; font-style: italic; margin-block-start: 1.2em; }
+.content .header:link,
+.content .header:visited {
+    color: #000000;
+}
+
+/* No bold anywhere: **text** in a page shows as plain text */
+strong, b,
+.content strong, .content b,
+.content dt,
+.searchresults-outer strong {
+    font-weight: normal;
+}
+
+/* Links: blue and underlined, purple once visited */
+.content a,
+.content a:link {
+    color: #0000ee;
+    text-decoration: underline;
+}
+.content a:visited { color: #551a8b; }
+.content a:hover { color: #ff0000; }
+
+/* Code: plain Courier, no shaded box */
+.content :not(pre) > code,
+.content :not(pre) > .hljs {
+    background: none !important;
+    padding: 0;
+    border-radius: 0;
+    color: #000000;
+}
+.content pre,
+.content pre > code {
+    background: #ffffff !important;
+    border-radius: 0;
+}
+.content pre {
+    border: 1px solid #808080;
+}
+
+/* Tables: a raised outer border, sunken cells, gray header row, no stripes */
+.content table {
+    margin: 1em 0;
+    border-collapse: separate;
+    border-spacing: 2px;
+    border: 2px outset #a0a0a0;
+}
+.content table td,
+.content table th {
+    padding: 4px 6px;
+    border: 1px inset #a0a0a0;
+    vertical-align: top;
+    text-align: left;
+}
+.content table thead {
+    background: none;
+}
+.content table thead tr {
+    border: none;
+}
+.content table thead th,
+.content table thead td {
+    background: #c0c0c0;
+    font-weight: normal;
+    padding: 4px 6px;
+}
+.content table tbody tr:nth-child(2n) {
+    background: none;
+}
+
+/* Images get a thin black frame */
+.content main img {
+    border: 1px solid #000000;
+}
+
+/* Quotes are just indented */
+.content blockquote {
+    background: none;
+    border: none;
+    margin: 1em 40px;
+    padding: 0;
+}
+
+/* Sidebar: a white column with a plain line beside it */
+.sidebar {
+    border-inline-end: 1px solid #000000;
+    font-size: 1.6rem;
+}
+.chapter strong {
+    font-weight: normal;
+}
+.chapter li a {
+    color: #0000ee;
+    text-decoration: underline;
+}
+.chapter li a:hover {
+    color: #ff0000;
+}
+.chapter li a.active {
+    color: #000000;
+    text-decoration: none;
+}
+.chapter li.part-title {
+    color: #000000;
+    font-weight: normal;
+    font-style: italic;
+    font-size: 1.05em;
+}
+
+/* Top bar: a line under it, no theme picker */
+#mdbook-menu-bar {
+    border-block-end: 1px solid #000000;
+}
+#mdbook-theme-toggle {
+    display: none;
+}
+.menu-title {
+    font-size: 2.2rem;
+}
+
+/* Previous / next: gray raised buttons at the bottom of every page,
+   instead of the big arrows down the sides */
+.nav-wide-wrapper { display: none !important; }
+.nav-wrapper { display: block !important; }
+.mobile-nav-chapters,
+.mobile-nav-chapters:visited {
+    font-size: 1.6rem;
+    width: auto;
+    padding: 2px 14px;
+    color: #000000;
+    background: #c0c0c0;
+    border: 2px outset #e0e0e0;
+    border-radius: 0;
+}
+.mobile-nav-chapters:active {
+    border-style: inset;
+}
+.mobile-nav-chapters .fa-svg,
+.mobile-nav-chapters svg {
+    display: none;
+}
+.content a.mobile-nav-chapters,
+.content a.mobile-nav-chapters:link,
+.content a.mobile-nav-chapters:visited {
+    color: #000000;
+    text-decoration: none;
+}
+.mobile-nav-chapters.previous::after { content: "< Previous"; }
+.mobile-nav-chapters.next::after { content: "Next >"; }
