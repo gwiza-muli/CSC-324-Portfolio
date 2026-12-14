@@ -20,4 +20,4 @@ These tests are a mix of black box and white box tests. For example, the test in
 
 ## For code that is not covered by tests, why did you not cover them?
 
-For the backend tests, there are 4 lines that aren't covered, and these are safety checks that cannot possibly happen in practice. Those are: someone not signed in, a ride that no longer exists, or a status that didn't change. The database's other rules stop these cases before those lines run.
+For the backend tests, there are 4 lines that aren't covered, and these are safety checks for things the app doesn't do. Those are: someone not signed in, a ride that no longer exists, or a status that didn't change. The database's other rules stop these cases before those lines run.
