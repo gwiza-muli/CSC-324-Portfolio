@@ -5,9 +5,13 @@ I did consider other designs, the first of which would have kept the message box
 
 ## How the design fits Apple's Human Interface Guidelines
 
-Since UniCab is an iPhone app, I also held the messaging screens to Apple's Human Interface Guidelines (HIG), and in most places I followed them by building from the system's own components, styles and colors rather than drawing my own, so that the chat behaves the way every other iOS app does and inherits Dark Mode, Dynamic Type and VoiceOver support for free.
+I used Apple’s Human Interface Guidelines (HIG) to think through what a student would see and do in UniCab’s messaging screens. Since the app is for iPhone, I wanted parts of the chat to feel familiar the first time someone opened it. Using SwiftUI’s built-in components gave me a starting point for things like Dark Mode, larger text sizes, and VoiceOver. I still had to make decisions about what those components should show and how they should behave in our app.
 
-**Tab bars and badges.** The HIG says a tab bar should let people move between the app's main sections and that a badge should tell them, without opening a tab, that there's something new inside it, which is exactly what the Messages tab does with its unread count, and because it comes from SwiftUI's own `Tab` and `.badge`, it looks and animates like the badge in Messages or Mail:
+> Tab bars: "Use a badge to indicate that critical information is available."
+>
+> [https://developer.apple.com/design/human-interface-guidelines/tab-bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
+
+The Messages tab is one prime example of this. A student can see how many unread messages they have before opening the tab, much like they can in Mail. I used SwiftUI’s `Tab` and `.badge` for that, so the unread count appears where an iPhone user would expect it. I also used SF Symbols for the paper plane on Send, the lock in a closed chat, and the icons on the ride cards. Those symbols fit with the rest of the interface and give students another clue about what a button does or what has happened.
 
 ```swift
 Tab("Messages", systemImage: "bubble.left.and.bubble.right", value: AppTab.messages) {
@@ -16,9 +20,11 @@ Tab("Messages", systemImage: "bubble.left.and.bubble.right", value: AppTab.messa
 .badge(inbox.unreadTotal(on: mode))
 ```
 
-**SF Symbols.** Instead of drawing icons, I used SF Symbols, which the HIG recommends because they match the system font, scale with the text size and adapt to bold text and Dark Mode, so the send button is `paperplane.fill`, the closed chat shows `lock.fill`, and each ride card's icon comes from the same set, all of them symbols that a student has already seen elsewhere on their phone.
+> Color: "Using system colors is a convenient way to make your experience feel at home on the device."
+>
+> [https://developer.apple.com/design/human-interface-guidelines/color](https://developer.apple.com/design/human-interface-guidelines/color)
 
-**Color.** The HIG asks for system and semantic colors, which adapt to Light and Dark Mode and to increased contrast, rather than fixed colors, so my bubbles are the app's accent color for my messages and `secondarySystemBackground` for the other person's, and the bars use the system `.bar` material:
+In the chat itself, I used the app’s accent color for the messages I send and `secondarySystemBackground` for the messages I receive. That second color comes from the system, so it adjusts when the student switches between Light and Dark Mode. I used the system’s `.bar` material for the bars for the same reason. For ride cards, I wanted someone to be able to tell what happened even if they couldn’t distinguish the colors. A card has an icon and a title like “Lynn accepted the ride” or “Lynn cancelled the ride,” with the reason underneath when there is one.
 
 ```swift
 Text(message.body)
@@ -30,9 +36,11 @@ Text(message.body)
             .fill(mine ? Color.accentColor : Color(.secondarySystemBackground)))
 ```
 
-The HIG also warns against using color as the only way to tell things apart, which is why a ride card is never only green or red, since it also carries an icon and a title that says what happened ("Lynn accepted the ride", "Lynn cancelled the ride") and, when there is one, the reason in words.
+> Text: "Consider using the built-in text styles. The system-defined text styles give you a convenient and consistent way to convey your information hierarchy through font size and weight."
+>
+> [https://developer.apple.com/design/human-interface-guidelines/typography](https://developer.apple.com/design/human-interface-guidelines/typography)
 
-**Typography.** Every piece of text uses one of the system's text styles (`.footnote`, `.caption2`, `.subheadline`) rather than a fixed point size, which is what the HIG asks for so that the chat follows Dynamic Type and grows with the student's chosen text size, and the hierarchy comes from weight and `.secondary` color rather than from many sizes, so a ride card's title is semibold while its route and time sit quieter beneath it:
+I used built-in text styles like `.footnote`, `.caption2`, and `.subheadline` so that the text can grow with the size a student has chosen in their phone settings. On a ride card, I made the title semibold because it tells you what happened. The route and time sit underneath in a quieter color, where you can still find them once you know which ride update you’re looking at.
 
 ```swift
 Label(title, systemImage: RideCardMessage.icon(kind))
@@ -43,7 +51,11 @@ Text(ride.route)
     .foregroundStyle(.secondary)
 ```
 
-**Sheets for a focused task.** The HIG recommends a sheet for a short, scoped task that the person finishes or dismisses before returning to where they were, so cancelling a ride or removing a rider opens the reason sheet at a medium height, with the destructive action marked as destructive and disabled until the reason is valid, and a plain "Keep It" button to back out:
+> Sheets: "A sheet is useful for requesting specific information from people or presenting a simple task that they can complete before returning to the parent view."
+>
+> [https://developer.apple.com/design/human-interface-guidelines/sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)
+
+When a student cancels a ride or removes a rider, the app opens a sheet asking for a reason. Apple recommends sheets for short tasks that someone can finish or dismiss before going back to what they were doing. That fit this situation because the student can enter a reason without leaving the screen they were on. I marked the confirmation button as destructive and kept it disabled until the reason was valid. I also added a “Keep It” button so the student has a clear way to back out.
 
 ```swift
 Button(role: .destructive) {
@@ -56,11 +68,15 @@ Button("Keep It") { dismiss() }
 .presentationDetents([.medium, .large])
 ```
 
-**Accessibility.** The HIG asks that every element have a label that VoiceOver can read and that grouped content be read as one element, so each bubble is combined and read as "You: Running 5 min late!" or "Lynn: On my way," the send button, which is only an icon, is labeled "Send," and the lock note is read as a single sentence:
+> VoiceOver: "Specify how elements are grouped, ordered, or linked."
+>
+> [https://developer.apple.com/design/human-interface-guidelines/voiceover](https://developer.apple.com/design/human-interface-guidelines/voiceover)
+
+I also thought about what a student would hear when using VoiceOver. When you look at the chat, you can tell who sent a message from where the bubble sits. I wanted that information to come through when the message is read aloud, too. I grouped each bubble so VoiceOver reads the sender and message together, as in “You: Running 5 min late!” or “Lynn: On my way.” I labeled the paper-plane button “Send” and grouped the lock note so it reads as one sentence.
 
 ```swift
 .accessibilityElement(children: .combine)
 .accessibilityLabel("\(mine ? "You" : otherName): \(message.body)")
 ```
 
-**Where I fall short.** The HIG recommends a hit target of at least 44 by 44 points for any control, and our send button is drawn at 36 by 36, so while it sits where the thumb already rests, it's a smaller target than Apple advises, which I'd fix by keeping the circle the same size but padding its tappable area out to 44 points.
+One thing I would revisit is the size of the Send button. I drew the circle at 36 by 36 points, and Apple recommends a tappable area of at least 44 by 44 points. I would keep the circle at its current size and give it a larger touch area, so the button is easier to tap and the chat still looks the same.
