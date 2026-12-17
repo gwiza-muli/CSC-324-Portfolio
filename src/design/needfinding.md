@@ -7,3 +7,8 @@ Since our app is geared towards students who want to give or receive rides, our 
 ## What did you learn about users' needs from this process that you did not know beforehand?
 
 WHat I learned about the users' needs from this process is that since the driver already regularly gave people rides to and from Grinnell, including people from on YikYak (which is anonymous), we didn't necessarily need to persuade students to share their cars with strangers. Instead, her concerns (and, therefore, our app's solutions), were with how much our app can facilitate reliable communication. Given the interviewee's illustration and comments, this reliability comes through things like knowing people's identities, agreeing on gas contributions, and thoroughly communicating before the ride. So, overall, I was surprised at how little we had to do to get drivers to even trust the concept of rideshare in Grinnell.
+
+<figure>
+<img src="../images/needfinding/full-interview.jpg" alt="The full needfinding interview document, with phases 0 through 3, the interviewee's answers, and her hand-drawn app sketches">
+<figcaption>Full needfinding setup with phases and interviewee's answers. Note that I don't fill out the phase 1 because we were unable to get uber set up for a driver account</figcaption>
+</figure>
