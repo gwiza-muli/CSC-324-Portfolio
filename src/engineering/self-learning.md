@@ -14,4 +14,7 @@ Like I mentioned, however, Xcode is a large download, and the simulator needs an
 
 One of the most frustrating things I ran into was trying to type @ in the sign-in screen (so that it would only show alphabet letters (like the screenshot below shows). The iPhone 17 simulator wasn’t picking up what I typed on my Mac keyboard, and the on-screen keyboard wouldn’t appear either. The instructions I found said to toggle Connect Hardware Keyboard, but the simulator window in my version of Xcode was called Device Hub, and the menu wasn’t where the instructions said it would be. I learned that the ⇧⌘K shortcut toggles the hardware keyboard connection only when the simulator window is active, because the same shortcut cleans the build in Xcode, which is something that happened a few times.  I eventually got past sign-in by clicking the simulator window and pasting the @ sign from the safari app in that phone simulator. I guess in general I would (and have) advise my teammates to be wary of the xcode simulator, because it can get very unreliable.
 
+<figure>
 <img src="../images/self-learning/simulator-at-sign-stuck.webp" alt="The iPhone 17 simulator's sign-in screen with the email stuck at &quot;muligand&quot;, where the @ wouldn't type" width="280">
+<figcaption>simulator stuck on just the first part of a student email, not being able to type in the @ sign</figcaption>
+</figure>
