@@ -12,3 +12,8 @@ WHat I learned about the users' needs from this process is that since the driver
 <img src="../images/needfinding/full-interview.jpg" alt="The full needfinding interview document, with phases 0 through 3, the interviewee's answers, and her hand-drawn app sketches">
 <figcaption>Full needfinding setup with phases and interviewee's answers. Note that I don't fill out the phase 1 because we were unable to get uber set up for a driver account</figcaption>
 </figure>
+
+<figure>
+<img src="../images/needfinding/driver-persona.webp" alt="Persona slide 3 of 3, The Communal Driver: a quote, a short description, and Wants, Avoids and UniCab Will lists">
+<figcaption>Persona we designed out of the student driver needfinding process, as presented on the UniCab pitch presentation slides</figcaption>
+</figure>
