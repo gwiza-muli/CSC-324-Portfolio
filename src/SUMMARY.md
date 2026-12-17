@@ -1,6 +1,6 @@
 # Hello
 [About Me](about.md)
-[The Project: UniCab](project.md)
+[UniCab](project.md)
 
 # Development
 
