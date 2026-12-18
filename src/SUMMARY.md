@@ -31,3 +31,4 @@
 - [User Interface Design](advanced/ui-design.md)
 - [Security](advanced/security.md)
 - [Verification](advanced/verification.md)
+- [Quality](advanced/quality.md)
